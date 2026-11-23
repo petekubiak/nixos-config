@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -47,6 +47,18 @@
 
   # Applications
   home-manager.users.pete.home.packages = [ pkgs.zoom-us ];
+
+  # Office printing
+  services.printing.browsed.enable = false;
+  system = {
+    nssModules = [ pkgs.nssmdns ];
+    nssDatabases.hosts = lib.mkBefore [ "mdns4 [NOTFOUND=return]" ];
+  };
+
+  environment.etc."mdns.allow".text = ''
+    .local.
+    .local
+  '';
 
   system.stateVersion = "26.05";
 }

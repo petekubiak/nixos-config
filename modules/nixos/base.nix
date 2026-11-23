@@ -20,9 +20,24 @@
     };
   };
 
-  services.xserver.xkb = {
-    layout = "gb";
-    variant = "";
+  services = {
+    xserver.xkb = {
+      layout = "gb";
+      variant = "";
+    };
+
+    udev.extraRules = ''
+      SUBSYSTEM=="usb", ATTR{idVendor}=="1366", MODE="0666"
+    '';
+  };
+
+  # Printing
+  services = {
+    printing.enable = true;
+
+    avahi = {
+      enable = true;
+    };
   };
 
   console.keyMap = "uk";
@@ -47,12 +62,4 @@
     git
   ];
 
-  services.udev.extraRules = ''
-    SUBSYSTEM=="usb", ATTR{idVendor}=="1366", MODE="0666"
-  '';
-
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-  };
 }
