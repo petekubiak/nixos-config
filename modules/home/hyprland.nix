@@ -240,7 +240,7 @@ in
               kb_layout  = "gb",
               kb_variant = "",
               kb_model   = "",
-              kb_options = "",
+              kb_options = "compose:caps",
               kb_rules   = "",
 
               follow_mouse = 1,
