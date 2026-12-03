@@ -46,7 +46,10 @@
   '';
 
   # Applications
-  home-manager.users.pete.home.packages = [ pkgs.zoom-us ];
+  home-manager.users.pete.home.packages = [
+    pkgs.zoom-us
+    pkgs.google-chrome
+  ];
 
   # Office printing
   services.printing.browsed.enable = false;
