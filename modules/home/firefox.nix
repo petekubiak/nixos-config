@@ -10,6 +10,8 @@
         # Restore previous session
         "browser.startup.page" = 3;
         "signon.rememberSignons" = false;
+        # Built-in VPN (IP Protection), not yet rolled out to all users
+        "browser.ipProtection.enabled" = true;
       };
     };
 
