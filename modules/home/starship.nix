@@ -1,14 +1,13 @@
 {
   lib,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 {
   programs.starship = {
     enable = true;
-    package = pkgs-unstable.starship;
     presets = [ "jetpack" ];
-    extraPackages = [ pkgs-unstable.jj-starship ];
+    extraPackages = [ pkgs.jj-starship ];
 
     settings = {
       jj_bookmark = {

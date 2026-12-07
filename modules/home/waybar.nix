@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 {
@@ -10,7 +9,6 @@
   ];
 
   programs.waybar = {
-    package = pkgs-unstable.waybar;
     enable = true;
 
     systemd.enable = true;
