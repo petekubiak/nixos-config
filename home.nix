@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  pkgs-ghidra,
   ...
 }:
 {
@@ -15,8 +14,6 @@
     pkgs.hyprlauncher
     pkgs.brightnessctl
     pkgs.playerctl
-
-    pkgs-ghidra.ghidra
   ];
 
   # Reactivation of hyprlauncher on rebuild

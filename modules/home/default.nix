@@ -5,6 +5,7 @@
     ./direnv.nix
     ./firefox.nix
     ./git.nix
+    ./ghidra.nix
     ./helix.nix
     ./hyprland.nix
     ./hyprlauncher.nix
