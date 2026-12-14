@@ -25,6 +25,7 @@
         charging_symbol = "󰁾[↑](italic bold green)";
         discharging_symbol = "󰁾↓";
         unknown_symbol = "󰚥";
+        paused_symbol = "󱞜";
         empty_symbol = "󰁺";
       };
 
