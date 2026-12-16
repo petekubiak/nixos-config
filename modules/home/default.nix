@@ -1,6 +1,7 @@
 {
   imports = [
     ./alacritty.nix
+    ./calibre.nix
     ./atuin.nix
     ./direnv.nix
     ./firefox.nix
