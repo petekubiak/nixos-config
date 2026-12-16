@@ -26,9 +26,18 @@
       variant = "";
     };
 
-    udev.extraRules = ''
-      SUBSYSTEM=="usb", ATTR{idVendor}=="1366", MODE="0666"
-    '';
+    udev.packages = [
+      (pkgs.writeTextFile {
+        name = "probe-rs-udev-rules";
+        destination = "/etc/udev/rules.d/69-probe-rs.rules";
+        text = ''
+          # Arm DAPLink / BBC micro:bit CMSIS-DAP
+          ATTRS{idVendor}=="0d28", ATTRS{idProduct}=="0204", TAG+="uaccess"
+          # SEGGER J-Link (all products)
+          ATTRS{idVendor}=="1366", TAG+="uaccess"
+        '';
+      })
+    ];
   };
 
   # Printing
