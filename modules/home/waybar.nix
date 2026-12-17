@@ -8,6 +8,8 @@
     pkgs.bluetui
   ];
 
+  stylix.targets.waybar.addCss = false;
+
   programs.waybar = {
     enable = true;
 
@@ -198,15 +200,19 @@
         border-radius: 6px;
         min-height: 0;
         padding: 0 6px;
+        border: none;
       }
 
       #workspaces button:first-child {
         border-radius: 16px 6px 6px 16px;
       }
 
+      #workspaces button.visible {
+        box-shadow: inset 0 -3px @base07;
+      }
+
       #workspaces button.active {
         color: @base06;
-        border: none;
       }
 
       #workspaces button:hover {
@@ -248,6 +254,11 @@
         box-shadow: inset 0 -3px @base07;
       }
 
+      #workspaces button.urgent {
+        background-color: @base08;
+        color: @base00;
+      }
+
       #temperature.warning {
         color: @base0A
       }
@@ -262,6 +273,32 @@
 
       #battery.critical {
         color: @base09
+      }
+
+      #idle_inhibitor,
+      #pulseaudio,
+      #cpu,
+      #memory,
+      #disk,
+      #temperature,
+      #backlight,
+      #battery,
+      #network,
+      #bluetooth,
+      #tray,
+      #clock,
+      #window {
+       padding: 0 5px;
+      }
+
+      tooltip {
+        background: @base00;
+        color: @base05;
+        border-color: @base0D;
+      }
+
+      tooltip label {
+        color: @base05;
       }
     '';
   };
